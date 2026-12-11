@@ -1,5 +1,5 @@
-// Daiguin Millogo 260ADB180s
-// Resources used: Tour of Go (go.dev/tour); AI (Claude, claude.ai) for help with all functions, link: <paste your chat link here>
+// Daiguin Millogo 260ADB180
+// Resources used: AI (claude.ai)  link: <https://claude.ai/share/464cca81-62e9-4b99-b71c-7f0f26536c68>
 
 package main
 
@@ -11,17 +11,12 @@ import (
 	"sync"
 )
 
-// Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Daiguin"
 	StudentSurname = "Millogo"
 	StudentID      = "260ADB180"
 )
 
-// AI (Claude): prompt "help me write the functions for the gosort lab, keep the code simple".
-//   I used the code from the AI and checked that I understand every line.
-
-// ChunkCount returns ceil(sqrt(n)), but never fewer than 4. (grade 4)
 func ChunkCount(n int) int {
 	k := int(math.Ceil(math.Sqrt(float64(n))))
 	if k < 4 {
@@ -30,7 +25,6 @@ func ChunkCount(n int) int {
 	return k
 }
 
-// SplitChunks splits nums into k chunks, larger chunks first. (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
 	size := len(nums) / k  // normal size of a chunk
 	extra := len(nums) % k // the first "extra" chunks get one more number
@@ -48,7 +42,6 @@ func SplitChunks(nums []int, k int) [][]int {
 	return chunks
 }
 
-// MergeTwo merges two sorted slices into one new sorted slice. (grade 6)
 func MergeTwo(a, b []int) []int {
 	result := []int{}
 	i := 0
@@ -62,7 +55,6 @@ func MergeTwo(a, b []int) []int {
 			j++
 		}
 	}
-	// add what is left in a or in b
 	for i < len(a) {
 		result = append(result, a[i])
 		i++
@@ -74,8 +66,6 @@ func MergeTwo(a, b []int) []int {
 	return result
 }
 
-// MergeAll merges all sorted chunks into one sorted slice. (grade 7)
-// The chunks are merged two by two (1+2, 3+4, ...) until only one is left.
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
 		return nil
@@ -86,15 +76,14 @@ func MergeAll(chunks [][]int) []int {
 			if i+1 < len(chunks) {
 				next = append(next, MergeTwo(chunks[i], chunks[i+1]))
 			} else {
-				next = append(next, chunks[i]) // last chunk has no partner
+				next = append(next, chunks[i])
 			}
 		}
 		chunks = next
 	}
-	return MergeTwo(chunks[0], nil) // returns a new slice
+	return MergeTwo(chunks[0], nil)
 }
 
-// SortChunks sorts every chunk in its own goroutine and waits for all. (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -107,9 +96,8 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
-// ConcurrentSort sorts a copy of nums using the functions above. (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// copy nums first, so that sorting the chunks does not change nums
+
 	numsCopy := make([]int, len(nums))
 	copy(numsCopy, nums)
 
@@ -119,7 +107,6 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
-// ParseNumbers reads one integer per line from text. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
 	var nums []int
 	lines := strings.Split(text, "\n")
