@@ -1,5 +1,5 @@
 // Daiguin Millogo 260ADB180
-// Resources used: AI (claude.ai)  link: <https://claude.ai/share/464cca81-62e9-4b99-b71c-7f0f26536c68>
+// Resources used: AI (Claude) : <https://claude.ai/share/954ded1d-dd25-44c6-96ef-b3fa91144055>
 
 package main
 
@@ -84,6 +84,9 @@ func MergeAll(chunks [][]int) []int {
 	return MergeTwo(chunks[0], nil)
 }
 
+// AI (Claude): asked how to run one goroutine per chunk, wait for all of them, and avoid loop variable / race issues.
+//
+//	Used to verify WaitGroup usage and passing chunk explicitly to the goroutine.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -96,8 +99,10 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
+// AI (Claude): asked about shared backing arrays when slicing nums and why copying nums first is needed.
+//
+//	Used to confirm copying nums before splitting and sorting.
 func ConcurrentSort(nums []int) []int {
-
 	numsCopy := make([]int, len(nums))
 	copy(numsCopy, nums)
 
@@ -107,6 +112,9 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
+// AI (Claude): asked about edge cases in line parsing, whitespace/CRLF trimming, and error line numbering.
+//
+//	Used to double-check line numbering and invalid line error formatting.
 func ParseNumbers(text string) ([]int, error) {
 	var nums []int
 	lines := strings.Split(text, "\n")
